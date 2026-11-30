@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"encoding/json"
 	"flag"
 	"fmt"
@@ -15,6 +16,7 @@ import (
 type repo struct {
 	FullName string `json:"full_name"`
 	Fork     bool   `json:"fork"`
+	Stars    int    `json:"stargazers_count"`
 }
 
 type client struct {
@@ -28,6 +30,10 @@ func (c *client) get(path string, out any) error {
 	if err != nil {
 		return err
 	}
+	return c.do(req, path, out)
+}
+
+func (c *client) do(req *http.Request, path string, out any) error {
 	req.Header.Set("Authorization", "Bearer "+c.token)
 	req.Header.Set("Accept", "application/vnd.github+json")
 	resp, err := c.http.Do(req)
@@ -63,6 +69,72 @@ func (c *client) languages(fullName string) (map[string]int64, error) {
 		return nil, err
 	}
 	return langs, nil
+}
+
+type stats struct {
+	Stars       int
+	Commits     int
+	PRs         int
+	Issues      int
+	Reviews     int
+	Followers   int
+	Contributed int
+}
+
+const statsQuery = `query {
+  viewer {
+    followers { totalCount }
+    pullRequests { totalCount }
+    issues { totalCount }
+    repositoriesContributedTo(first: 1, contributionTypes: [COMMIT, ISSUE, PULL_REQUEST, REPOSITORY]) { totalCount }
+    contributionsCollection {
+      totalCommitContributions
+      totalPullRequestReviewContributions
+    }
+  }
+}`
+
+type count struct{ TotalCount int }
+
+func (c *client) stats() (stats, error) {
+	body, err := json.Marshal(map[string]string{"query": statsQuery})
+	if err != nil {
+		return stats{}, err
+	}
+	req, err := http.NewRequest(http.MethodPost, c.base+"/graphql", bytes.NewReader(body))
+	if err != nil {
+		return stats{}, err
+	}
+	var resp struct {
+		Data struct {
+			Viewer struct {
+				Followers                 count
+				PullRequests              count
+				Issues                    count
+				RepositoriesContributedTo count
+				ContributionsCollection   struct {
+					TotalCommitContributions            int
+					TotalPullRequestReviewContributions int
+				}
+			}
+		}
+		Errors []struct{ Message string }
+	}
+	if err := c.do(req, "/graphql", &resp); err != nil {
+		return stats{}, err
+	}
+	if len(resp.Errors) > 0 {
+		return stats{}, fmt.Errorf("/graphql: %s", resp.Errors[0].Message)
+	}
+	v := resp.Data.Viewer
+	return stats{
+		Commits:     v.ContributionsCollection.TotalCommitContributions,
+		PRs:         v.PullRequests.TotalCount,
+		Issues:      v.Issues.TotalCount,
+		Reviews:     v.ContributionsCollection.TotalPullRequestReviewContributions,
+		Followers:   v.Followers.TotalCount,
+		Contributed: v.RepositoriesContributedTo.TotalCount,
+	}, nil
 }
 
 type entry struct {
@@ -119,7 +191,7 @@ func main() {
 	exclude := flag.String("exclude", "Jupyter Notebook,HTML,CSS,Makefile", "comma separated languages to ignore")
 	limit := flag.Int("limit", 6, "number of languages before grouping into Other")
 	visibility := flag.String("visibility", "all", "all, public or private")
-	title := flag.String("title", "Most used languages", "card title")
+	title := flag.String("title", "GitHub Stats", "card title")
 	flag.Parse()
 
 	token := os.Getenv("GH_TOKEN")
@@ -140,11 +212,18 @@ func main() {
 		os.Exit(1)
 	}
 
+	s, err := c.stats()
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+
 	totals := map[string]int64{}
 	for _, r := range repos {
 		if r.Fork {
 			continue
 		}
+		s.Stars += r.Stars
 		langs, err := c.languages(r.FullName)
 		if err != nil {
 			fmt.Fprintln(os.Stderr, err)
@@ -161,7 +240,7 @@ func main() {
 		os.Exit(1)
 	}
 
-	if err := os.WriteFile(*out, []byte(render(*title, entries)), 0o644); err != nil {
+	if err := os.WriteFile(*out, []byte(render(*title, s, rank(s), entries)), 0o644); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
