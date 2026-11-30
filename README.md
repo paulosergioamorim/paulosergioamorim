@@ -59,4 +59,4 @@ algorithms and data science.
   <a href="https://neovim.io/"><img src="https://skillicons.dev/icons?i=neovim" height="48" alt="Neovim"></a>
 </p>
 
-![Most used languages](langcard.svg)
+![GitHub stats and most used languages](langcard.svg)
