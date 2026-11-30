@@ -1,4 +1,4 @@
-name: Language Card
+name: Profile Card
 
 on:
   schedule:
@@ -25,5 +25,5 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update language card"
+          git commit -m "Update profile card"
           git push
