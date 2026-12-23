@@ -23,13 +23,7 @@ algorithms and data science.
 
 ### Languages
 
-**Proficient**
-
-![Proficient](https://skillicons.dev/icons?i=c,java,py,js,ts&perline=5)
-
-**Learning**
-
-![Learning](https://skillicons.dev/icons?i=go,haskell&perline=2)
+![Proficient](https://skillicons.dev/icons?i=c,go,java,py,js,ts&perline=6)
 
 ### Tools and technologies
 
