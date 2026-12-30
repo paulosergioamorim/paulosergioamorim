@@ -27,6 +27,7 @@ var colors = map[string]string{
 	"C++":        "#f34b7d",
 	"Dockerfile": "#384d54",
 	"Go":         "#00ADD8",
+	"Haskell":    "#5e5086",
 	"Java":       "#b07219",
 	"JavaScript": "#f1e05a",
 	"Kotlin":     "#a97bff",
