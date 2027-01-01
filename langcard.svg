@@ -53,12 +53,12 @@
 <line class="d" x1="24" x2="471" y1="222.5" y2="222.5"/>
 <text class="h" x="24" y="253">MOST USED LANGUAGES</text>
 <clipPath id="bar"><rect x="24" y="271" width="447" height="8" rx="4"/></clipPath>
-<g class="b" clip-path="url(#bar)"><rect x="24.0" y="271" width="105.1" height="8" fill="#3178c6"/><rect x="131.1" y="271" width="90.1" height="8" fill="#a97bff"/><rect x="223.2" y="271" width="89.7" height="8" fill="#555555"/><rect x="314.8" y="271" width="43.0" height="8" fill="#f1e05a"/><rect x="359.9" y="271" width="32.7" height="8" fill="#b07219"/><rect x="394.6" y="271" width="27.6" height="8" fill="#00ADD8"/><rect x="424.3" y="271" width="46.7" height="8" fill="#8b949e"/></g>
+<g class="b" clip-path="url(#bar)"><rect x="24.0" y="271" width="105.1" height="8" fill="#3178c6"/><rect x="131.1" y="271" width="90.1" height="8" fill="#a97bff"/><rect x="223.1" y="271" width="89.7" height="8" fill="#555555"/><rect x="314.8" y="271" width="43.0" height="8" fill="#f1e05a"/><rect x="359.9" y="271" width="32.7" height="8" fill="#b07219"/><rect x="394.6" y="271" width="27.6" height="8" fill="#00ADD8"/><rect x="424.2" y="271" width="46.8" height="8" fill="#8b949e"/></g>
 <g class="r" style="animation-delay:0.90s"><circle cx="28.0" cy="306.0" r="4" fill="#3178c6"/><text class="n" x="40.0" y="310.5">TypeScript</text><text class="p" x="235.5" y="310.0" text-anchor="end">24.2%</text></g>
 <g class="r" style="animation-delay:0.96s"><circle cx="263.5" cy="306.0" r="4" fill="#a97bff"/><text class="n" x="275.5" y="310.5">Kotlin</text><text class="p" x="471.0" y="310.0" text-anchor="end">20.7%</text></g>
 <g class="r" style="animation-delay:1.02s"><circle cx="28.0" cy="328.0" r="4" fill="#555555"/><text class="n" x="40.0" y="332.5">C</text><text class="p" x="235.5" y="332.0" text-anchor="end">20.6%</text></g>
 <g class="r" style="animation-delay:1.08s"><circle cx="263.5" cy="328.0" r="4" fill="#f1e05a"/><text class="n" x="275.5" y="332.5">JavaScript</text><text class="p" x="471.0" y="332.0" text-anchor="end">9.9%</text></g>
 <g class="r" style="animation-delay:1.14s"><circle cx="28.0" cy="350.0" r="4" fill="#b07219"/><text class="n" x="40.0" y="354.5">Java</text><text class="p" x="235.5" y="354.0" text-anchor="end">7.5%</text></g>
 <g class="r" style="animation-delay:1.20s"><circle cx="263.5" cy="350.0" r="4" fill="#00ADD8"/><text class="n" x="275.5" y="354.5">Go</text><text class="p" x="471.0" y="354.0" text-anchor="end">6.4%</text></g>
-<g class="r" style="animation-delay:1.26s"><circle cx="28.0" cy="372.0" r="4" fill="#8b949e"/><text class="n" x="40.0" y="376.5">Other</text><text class="p" x="235.5" y="376.0" text-anchor="end">10.7%</text></g>
+<g class="r" style="animation-delay:1.26s"><circle cx="28.0" cy="372.0" r="4" fill="#8b949e"/><text class="n" x="40.0" y="376.5">Other</text><text class="p" x="235.5" y="376.0" text-anchor="end">10.8%</text></g>
 </svg>
